@@ -24,6 +24,8 @@ To view your API usage, click the Usage tab in the cloud dashboard.
 
 This page shows the date and amount for your next bill, along with a chart of historical API usage. The time window can be adjusted on the graph using the dropdown in the top right.
 
+The same page charts licensee activity. **Active Licensees by Day** counts distinct licensees whose tokens made at least one request on each UTC day. Click a day to list those licensees. The series covers the selected window, up to 366 days, and days with no requests are shown as zero.
+
 ![usage 1](/img/usage.png)
 
 ## Add a Payment Method

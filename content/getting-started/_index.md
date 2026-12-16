@@ -37,7 +37,7 @@ Follow the steps in [Creating an Account](/getting-started/creating-account/) to
 
 ### 2. Create an API Token
 
-Follow the steps in [API Tokens](/getting-started/tokens/) to create a token.
+Follow the steps in [API Tokens](/getting-started/tokens/) to create a token. If a chart product requires a licensee, create one under [Licensees](/getting-started/licensees/) and send that end-user token instead.
 
 ### 3. Add VectorCharts to your App
 

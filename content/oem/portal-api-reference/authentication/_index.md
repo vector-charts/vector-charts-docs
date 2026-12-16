@@ -74,6 +74,8 @@ API tokens are long-lived tokens managed through the [API Tokens endpoints](/oem
 
 The same API token can be used to authenticate against the [Core API](/oem/api-reference/) and against Portal API endpoints other than Administration.
 
+An end-user token is an API token row whose `end_user_id` is set. Send it on [Core API](/oem/api-reference/) chart and tile requests. [End user management](/oem/portal-api-reference/end-users/) rejects it with `403 Forbidden`. A session token or a personal access token is required there.
+
 ## Default Credentials
 
 A new OEM instance is provisioned with a default administrator account.

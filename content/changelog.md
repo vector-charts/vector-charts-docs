@@ -9,6 +9,17 @@ menu:
 
 _History of updates to the Vector Charts cloud service._
 
+## December 2026
+
+Vector Charts 1.0.0. Licensees, per-end-user chart products, and the Store EULA.
+
+- Added the Licensees page at `/licensees` to create end users, edit them, remove them, and read their user permits
+- Chart and tile requests for products that require an end user use that end user's bearer token
+- Chart store checkout, renewal, cancel, and resume assign a chart product to selected end users
+- Checkout accepts one Store EULA PDF for the store. The per-product View EULA link was removed
+- The map viewer Licensee picker loads the map as the account or as one licensee
+- The Usage page charts active licensees by day
+
 ## October 2026
 
 Tile performance improvements, new in-platform UI to view map coverage and data.

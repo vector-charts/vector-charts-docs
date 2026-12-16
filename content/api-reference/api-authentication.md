@@ -33,19 +33,25 @@ const map = new mapboxgl.Map({
 
 ## End Users
 
-Some type of data regions available on the Vector Charts platform require reporting on the number of end-users accessing the data. 
+An end user is one licensee of your application. The portal calls that person a Licensee. The API calls the same record an end user. Each end user has its own bearer token, stored on `api_tokens` with `end_user_id` set. Create end users with the [End Users](/oem/portal-api-reference/end-users/) Portal API. On Vector Charts Cloud those routes are served at `https://cloud.vectorcharts.com`.
 
-To attribute a request to a specific end user of your application, pass an additional end-user identifier as either:
-
-- Query parameter: `endUserId=<your-user-id>`
-- Header: `X-Vector-Charts-End-User: <your-user-id>`
-
-If both are present, the header is used. The value should be a stable identifier for one person in your system (at most 256 characters).
-
-Reporting end users allows your Vector Charts OEM server to segment usage, and is required for some add-on data licenses that meter by end-user count.
-
-For map clients that load a style URL, include `endUserId` on the [Get Vector Style](/oem/api-reference/get-style/) request:
+Send that token with either method above, in place of the account API token. Do not add `endUserId` or `X-Vector-Charts-End-User`.
 
 <pre>
-https://&lt;your-host&gt;:9909/api/v1/styles/base.json?token=&lt;token string&gt;&amp;endUserId=&lt;your-user-id&gt;
+https://api.vectorcharts.com/api/v1/styles/base.json?token=&lt;end user token&gt;
 </pre>
+
+An account API token serves the chart product subscriptions whose `endUserId` is the account zid, except products marked `requiresEndUser`. An end-user token serves those scopes plus the subscriptions for that end user. When the token's `end_user_id` equals the account zid, the request is treated as the account token.
+
+An unknown bearer is `401 Unauthorized`:
+
+<pre>
+{
+    "success": false,
+    "timestamp": 1736942400000
+}
+</pre>
+
+A token whose host allow-list does not include the request `Origin` is also `401`, with `message` set to `Origin <host> is not in scope for this token.` A token whose account is blocked for billing is `403 Forbidden` with `success` and `timestamp` only. That response has no `code` field.
+
+Accounts whose chart products do not require an end user can keep sending an account API token. An end-user token is for chart and tile requests. Portal API calls still use a session token or a personal access token.

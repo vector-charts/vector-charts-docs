@@ -1,13 +1,15 @@
 ---
 title: "Charts"
-weight: 4
+weight: 5
 menu:
   oem:
     parent: "portal_api_reference"
     identifier: "portal_api_reference_charts"
 ---
 
-The Charts endpoints manage the nautical chart data on a Vector Charts OEM deployment. Customers can upload S-57 and S-63 chart cells, monitor processing of those uploads, and retrieve the S-63 user permit assigned to their account.
+The Charts endpoints manage the nautical chart data on a Vector Charts OEM deployment. Customers can upload S-57 and S-63 chart cells, monitor processing of those uploads, and retrieve S-63 and S-100 user permits.
+
+Uploads belong to the account. An S-63 cell is account-wide when a live cell permit has no end user. Otherwise the live cell permits name the end users that hold that cell. Pass `endUserId` to [Get S-63 Permit](/oem/portal-api-reference/charts/get-permit/) or [Get S-100 Permit](/oem/portal-api-reference/charts/get-s100-permit/) to read the user permit for one end user. Omit it to read the account permit.
 
 ## Chart Formats
 
