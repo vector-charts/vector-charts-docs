@@ -9,6 +9,18 @@ menu:
 
 _History of latest OEM releases._
 
+## Version 1.0.0
+_Released December 16th, 2026_
+
+End users, per-end-user permits, and the chart store.
+
+- Added the Licensees page at `/licensees`
+- Core API requests authenticate with an account API token or an end-user token. Products that require an end user are not served to the account token
+- S-63 and S-100 user permits can be read for the account or for one end user. S-63 cell permits unlock cells for the end users that hold them. Uploads stay on the account
+- Chart store routes subscribe, preview, and cancel renewal for a chart product, and serve one Store EULA PDF
+- Entitlement sync includes `productSubscriptions` and `packageCatalog`. Retired packages are left out of the catalog
+- Tile masks follow the scopes of the token. A published mask id is used when one exists for that end user
+
 ## Version 0.7.0
 _Released August 17th, 2026_
 

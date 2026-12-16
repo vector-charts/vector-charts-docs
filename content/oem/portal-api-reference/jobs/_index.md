@@ -1,6 +1,6 @@
 ---
 title: "Jobs"
-weight: 6
+weight: 8
 menu:
   oem:
     parent: "portal_api_reference"
