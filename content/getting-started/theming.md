@@ -11,7 +11,7 @@ The map style can be customized in a number of ways to fit into your branding & 
 
 There are two types of theming in the Vector Charts APIs:
 
-- **Query Parameters**: Change user-specific options such as safety contours and day/night mode.
+- **Query Parameters**: Change user-specific options such as safety contours and chart theme.
 - **Custom Style**: Complete customization of all layers and color schemes to match your branding and choose which data is relevant to your use case.
 
 ## Query Parameters
@@ -56,9 +56,9 @@ https://api.vectorcharts.com/api/v1/styles/base.json?token=<token>&depthLimit=10
 `
 ![theming1](/img/16.png)
 
-### Day & Night Theme
+### Theme
 
-The `theme` parameter determines which color palette to use. Each stylesheet has a day, dusk and night color palette.
+The `theme` parameter determines which color palette to use. Valid values are `day`, `dusk`, `night`, `modern-light`, and `modern-dark`. The default is `day`.
 
 `
 https://api.vectorcharts.com/api/v1/styles/base.json?token=<token>&theme=day
@@ -75,6 +75,20 @@ https://api.vectorcharts.com/api/v1/styles/base.json?token=<token>&theme=dusk
 https://api.vectorcharts.com/api/v1/styles/base.json?token=<token>&theme=night
 `
 ![theming1](/img/19.png)
+
+`
+https://api.vectorcharts.com/api/v1/styles/base.json?token=<token>&theme=modern-light
+`
+
+`
+https://api.vectorcharts.com/api/v1/styles/base.json?token=<token>&theme=modern-dark
+`
+
+The `modern-light` and `modern-dark` themes use a modern color palette. They enable the safety contour by default, fade deep soundings, draw symbolized boundaries, and scale rock icons to `0.75`.
+
+### Renderer
+
+Set `renderer=maplibre` when the style is loaded by MapLibre GL JS or MapLibre Native. That setting emits a MapLibre-compatible style, including constant dash arrays for restriction and new-object line layers. The default renderer is `mapbox`.
 
 ## Custom Fonts
 

@@ -11,11 +11,13 @@ A style is a named, reusable set of rendering parameters applied when generating
 
 ## Themes
 
-Each style is created from a base theme that determines the default color palette. Three themes are available:
+Each style is created from a base theme that determines the default color palette. Five themes are available:
 
 - `day`: Light palette intended for use in daylight conditions.
 - `dusk`: Mid-tone palette intended for use at dusk or in low-light conditions.
 - `night`: Dark palette intended for use at night.
+- `modern-light`: Modern light palette. Enables the safety contour by default, fades deep soundings, draws symbolized boundaries, and scales rock icons to `0.75`.
+- `modern-dark`: Modern dark palette. Uses the same modern display defaults as `modern-light`.
 
 The theme is set on creation. The resulting style's color palette and display settings can then be customized by updating the style's `parameters` object.
 

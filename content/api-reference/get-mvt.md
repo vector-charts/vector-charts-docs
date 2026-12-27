@@ -21,7 +21,8 @@ This endpoint accepts a Bearer token in the `Authorization` header or a `token` 
 
 - **styleId**: Identifier for a custom style.
 - **styleName**: Identifier for a custom style (Finds the style by name)
-- **theme**: Set to `day`, `dusk` or `night` to change color schemes.
+- **theme**: Color palette. One of `day`, `dusk`, `night`, `modern-light`, or `modern-dark`. Defaults to `day`. The `modern-light` and `modern-dark` themes use a modern color palette, enable the safety contour by default, fade deep soundings, draw symbolized boundaries, and scale rock icons to `0.75`.
+- **renderer**: Target map renderer. One of `mapbox` or `maplibre`. Defaults to `mapbox`. Set `renderer=maplibre` for MapLibre GL JS and MapLibre Native compatibility.
 - **depthLimit**: Sets the safety contour value in meters.
 - **depthUnits**: Sets the units for depth soundings: `meters`, `feet`, or `fathoms` are valid.
 - **showEncBoundaries**: Show an outline of the S-57 ENC chart cells. Defaults to `false`.

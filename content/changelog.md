@@ -9,6 +9,17 @@ menu:
 
 _History of updates to the Vector Charts cloud service._
 
+## December 2026
+
+Vector Charts 1.0.0 style and layer updates.
+
+- Replaced `s57_soundg` (`s57_soundg_0`, `s57_soundg_1`) with `rt_soundg_symbol` (`rt_soundg_c2`, `rt_soundg_b1`, `rt_soundg_font_bar`, `rt_soundg_font_main`).
+- Added `theme=modern-light` and `theme=modern-dark`.
+- Re-enabled `UWTROC` (underwater rocks) on the `day`, `dusk`, and `night` themes.
+- Fixed `DISMAR` distance mark labels omitting `"km"` when `HUNITS` is missing, and mapped `HUNITS` `1`/`2` to `m`/`ft`.
+- Improved night sounding readability (`SNDG1`/`SNDG2` contrast against night water).
+- Added MapLibre Native compatibility for `rt_restrn_line` and `rt_newobj_line_dash` when `renderer=maplibre` is set, by splitting data-driven `line-dasharray` into constant dash arrays.
+
 ## October 2026
 
 Tile performance improvements, new in-platform UI to view map coverage and data.

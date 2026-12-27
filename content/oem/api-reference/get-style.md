@@ -22,7 +22,8 @@ This endpoint accepts a Bearer token in the `Authorization` header or a `token` 
 
 - **styleId** (Optional): Identifier of a custom style created via the [Portal API](/oem/portal-api-reference/styles/). When set, the style's saved colors and settings override the defaults.
 - **styleName**: (Optional): Identifier of a custom style. Same as `styleId` but searches for a style by name.
-- **theme** (Optional): Color palette. One of `day`, `dusk`, or `night`. Defaults to `day`.
+- **theme** (Optional): Color palette. One of `day`, `dusk`, `night`, `modern-light`, or `modern-dark`. Defaults to `day`. The `modern-light` and `modern-dark` themes use a modern color palette, enable the safety contour by default, fade deep soundings, draw symbolized boundaries, and scale rock icons to `0.75`.
+- **renderer** (Optional): Target map renderer. One of `mapbox` or `maplibre`. Defaults to `mapbox`. Set `renderer=maplibre` for MapLibre GL JS and MapLibre Native compatibility.
 - **depthLimit** (Optional): Safety contour value. Areas shallower than this are shaded distinctly. Defaults to `3`.
 - **depthUnits** (Optional): Units for depth soundings. One of `meters`, `feet`, or `fathoms`. Defaults to `meters`.
 - **roundOffSoundings** (Optional): Round soundings to the nearest whole number. Defaults to `false`.
