@@ -15,40 +15,55 @@ Content-Type: application/json
 
 {
   "coordinates": [
-    { "latitude": 37.8199, "longitude": -122.4783 },
-    { "latitude": 37.8077, "longitude": -122.475 }
+    { "latitude": 37.82, "longitude": -122.48 },
+    { "latitude": 37.82, "longitude": -122.47 }
   ],
   "options": {
-    "filterOutputReferences": ["MSL", "HAE"],
+    "filterOutputReferences": [
+      "MSL"
+    ],
     "outputUnit": "meters"
   }
 }` response=`Status Code: 200 OK
 Content-Type: application/json
 
 {
-  "results": [
-    {
-      "latitude": 37.8199,
-      "longitude": -122.4783,
-      "elevations": {
-        "MSL": -82.4,
-        "HAE": -114.6
+  "metadata": {
+    "unit": "meters"
+  },
+  "data": {
+    "locations": [
+      { "latitude": 37.82, "longitude": -122.48 },
+      { "latitude": 37.82, "longitude": -122.47 }
+    ],
+    "elevations": [
+      {
+        "reference": "MSL",
+        "values": [
+          -82.4,
+          -68.7
+        ]
       }
-    }
-  ]
+    ],
+    "failures": []
+  }
 }` %}}
 
-Look up combined terrain and bathymetry elevation at one or more WGS84 coordinates.
+Returns terrain and seafloor elevations at the supplied WGS84 coordinates.
 
 <b>Authentication</b>
 
-This endpoint accepts a Bearer token in the `Authorization` header or a `token` query parameter. See [Authentication](/api-reference/api-authentication/) for details.
+Use a Bearer token in the `Authorization` header or pass the `token` query parameter. See [Authentication](/api-reference/api-authentication/).
 
 <b>Request Body</b>
 
-- **coordinates** <span style="color:red;">(Required)</span>: Array of `{ latitude, longitude }` objects in WGS84 degrees.
-- **options**: Optional settings object:
-  - **filterOutputReferences**: Array of vertical references to include (e.g. `["MSL", "HAE"]`).
-  - **outputUnit**: Output height unit (`"meters"` or `"feet"`).
+- **coordinates** is a required array of 1 to 10,000 WGS84 points. Supply `latitude` and `longitude` in degrees for each point.
+- **options.filterOutputReferences** selects mean sea level (`MSL`), height above the ellipsoid (`HAE`), or both.
+- **options.outputUnit** selects `meters` or `feet`.
+- **options.tileZoom** sets the source tile zoom from 0 to 30.
+
+<b>Reading the response</b>
+
+In `data`, pair `locations[i]` with `values[i]` for each reference in `elevations`. Check `failures` for missing values. A null value indicates an unavailable elevation.
 
 {{% /apiEndpointCard %}}

@@ -22,46 +22,62 @@ Content-Type: application/json
         { "latitude": 37.81, "longitude": -122.47 },
         { "latitude": 37.81, "longitude": -122.48 }
       ],
-      "xSamples": 10,
-      "ySamples": 10
+      "xSamples": 2,
+      "ySamples": 2
     }
   ],
   "options": {
-    "filterOutputReferences": ["MSL", "HAE"],
+    "filterOutputReferences": [
+      "MSL"
+    ],
     "outputUnit": "meters"
   }
 }` response=`Status Code: 200 OK
 Content-Type: application/json
 
 {
-  "results": [
-    [
-      {
-        "latitude": 37.82,
-        "longitude": -122.48,
-        "elevations": {
-          "MSL": -41.2,
-          "HAE": -73.4
+  "metadata": {
+    "unit": "meters"
+  },
+  "data": [
+    {
+      "locations": [
+        { "latitude": 37.82, "longitude": -122.48 },
+        { "latitude": 37.82, "longitude": -122.47 },
+        { "latitude": 37.81, "longitude": -122.47 },
+        { "latitude": 37.81, "longitude": -122.48 }
+      ],
+      "elevations": [
+        {
+          "reference": "MSL",
+          "values": [
+            -82.4,
+            -68.7,
+            -54.1,
+            -59.2
+          ]
         }
-      }
-    ]
+      ],
+      "failures": []
+    }
   ]
 }` %}}
 
-Sample combined terrain and bathymetry elevation on a grid over one or more polygons.
+Samples terrain or seafloor elevation on a grid within each polygon.
 
 <b>Authentication</b>
 
-This endpoint accepts a Bearer token in the `Authorization` header or a `token` query parameter. See [Authentication](/api-reference/api-authentication/) for details.
+Use a Bearer token in the `Authorization` header or pass the `token` query parameter. See [Authentication](/api-reference/api-authentication/).
 
 <b>Request Body</b>
 
-- **polygons** <span style="color:red;">(Required)</span>: Array of polygon objects, each containing:
-  - **coordinates** <span style="color:red;">(Required)</span>: At least 3 `{ latitude, longitude }` ring vertices in WGS84 degrees.
-  - **xSamples** <span style="color:red;">(Required)</span>: Number of samples along the longitude axis.
-  - **ySamples** <span style="color:red;">(Required)</span>: Number of samples along the latitude axis.
-- **options**: Optional settings object:
-  - **filterOutputReferences**: Array of vertical references to include (e.g. `["MSL", "HAE"]`).
-  - **outputUnit**: Output height unit (`"meters"` or `"feet"`).
+- **polygons** is a required array of up to 1,000 polygons. Each polygon needs at least three WGS84 points in `coordinates`. Set `xSamples` and `ySamples` on each polygon to choose the grid size (default 10 × 10). Each request supports up to 10,000 input coordinates and 100,000 requested samples in total.
+- **options.filterOutputReferences** selects mean sea level (`MSL`), height above the ellipsoid (`HAE`), or both.
+- **options.outputUnit** selects `meters` or `feet`.
+- **options.tileZoom** sets the source tile zoom from 0 to 30.
+
+<b>Reading the response</b>
+
+`data` contains one result for each input shape in order. For each result, pair `locations[i]` with `values[i]` for each reference in `elevations`. Check `failures` for missing values. A null value indicates an unavailable elevation.
 
 {{% /apiEndpointCard %}}

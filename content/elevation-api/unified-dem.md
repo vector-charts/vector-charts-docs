@@ -17,7 +17,9 @@ Content-Type: image/png
 
 Returns a 256×256 elevation tile in [Mapbox Terrain-RGB](https://docs.mapbox.com/data/tilesets/reference/mapbox-terrain-rgb-v1/) encoding. Values are meters relative to mean sea level (MSL) and cover both land and sea, combining basemap terrain with chart bathymetry where available.
 
-Also available as WebP: `GET /api/v2/tiles/elevation-unified-v1/{z}/{x}/{y}.webp`
+From zoom 10, enabled S-102 bathymetry takes priority over the basemap where available.
+
+For WebP, request `GET /api/v2/tiles/elevation-unified-v1/{z}/{x}/{y}.webp`
 
 <b>Authentication</b>
 
@@ -31,10 +33,10 @@ This endpoint accepts a Bearer token in the `Authorization` header or a `token` 
 
 <b>Decoding</b><br/><br/>
 
-Decode elevation in meters from each pixel's RGB channels with:
+Decode elevation in meters from the red, green and blue channels of each pixel.
 
 <pre class="light">
-height = -10000 + ((R * 65536 + G * 256 + B) * 0.1)
+const heightM = -10000 + (R * 65536 + G * 256 + B) * 0.1;
 </pre>
 
 {{% /apiEndpointCard %}}
