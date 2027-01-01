@@ -1,50 +1,65 @@
 ---
-title: "Point Lookup"
-weight: 2
+title: "Point Time Series"
+weight: 3
 menu:
   oem:
     parent: "tides_api"
     identifier: "oem_tides_api_series"
-    weight: 2
+    weight: 3
     pre: "<div class=\"bp3-tag bp3-minimal bp3-intent-success\">GET</div>"
 ---
 
-{{% apiEndpointCard method="GET" path="/api/v2/s104/series" title="Point Lookup" request=`GET https://<your-host>:9909/api/v2/s104/series?lat=37.8199&lon=-122.4783&start=2026-06-01T12:00:00Z&end=2026-06-02T12:00:00Z
+{{% apiEndpointCard method="GET" path="/api/v2/s104/series" title="Point Time Series" request=`GET https://<your-host>:9909/api/v2/s104/series?lon=-122.4783&lat=37.8199&start=2026-06-01T12:00:00Z&end=2026-06-01T12:00:00Z
 Authorization: Bearer <token>` response=`Status Code: 200 OK
 Content-Type: application/json
 
 {
+  "lon": -122.4783,
+  "lat": 37.8199,
+  "radiusKm": 5,
   "products": [
     {
-      "model": "stofs",
-      "verticalDatum": "LMSL",
+      "datasetId": 42,
+      "chartName": "San Francisco Bay",
+      "model": "sfbofs",
+      "cycle": "2026-06-01T06:00:00Z",
+      "verticalDatum": "MLLW",
       "samples": [
         {
-          "time": "2026-06-01T12:00:00Z",
-          "heightM": 0.42,
-          "trend": "rising",
-          "uncertaintyM": null,
-          "lat": 37.8198,
-          "lon": -122.4781
+          "time": "2026-06-01T12:00:00.000Z",
+          "measurement": {
+            "lon": -122.4781,
+            "lat": 37.8198,
+            "distanceKm": 0.021,
+            "heightM": 1.27,
+            "trend": 2,
+            "uncertaintyM": null
+          }
         }
       ]
     }
   ]
 }` %}}
 
-Returns native S-104 water level height (`heightM`, meters relative to each product's `verticalDatum`) over time near a WGS84 position.
+Returns the nearest valid measurement for each native sample time, grouped by product. Use this endpoint to plot S-104 water levels at a location, including samples between hourly tiles.
 
 <b>Authentication</b>
 
-This endpoint accepts a Bearer token in the `Authorization` header or a `token` query parameter. See [Authentication](/oem/api-reference/) for details.
+Use a Bearer token in the `Authorization` header or pass the `token` query parameter. See [Authentication](/oem/api-reference/).
 
 <b>Query Parameters</b>
 
-- **lat** <span style="color:red;">(Required)</span>: Latitude in WGS84 degrees (`-90` to `90`).
-- **lon** <span style="color:red;">(Required)</span>: Longitude in WGS84 degrees (`-180` to `180`).
-- **start**: Optional UTC ISO-8601 start timestamp.
-- **end**: Optional UTC ISO-8601 end timestamp.
-- **radiusKm**: Optional search radius in kilometers (`0.001` to `25`). Defaults to `5` km locally and `25` km on coarse global grids.
-- **model**: Optional forecast model name filter.
+- **lon** and **lat** are required WGS84 coordinates in degrees. Longitude ranges from −180 to 180 and latitude from −90 to 90.
+- **start** and **end** are optional inclusive UTC timestamps. Include seconds and a trailing `Z`. Set both to the same instant to request a single sample time.
+- **radiusKm** sets the search radius from 0.001 to 25 km. The default is 5 km for regional products and 25 km for global products.
+- **model** limits results to one name from [Available Hours](/oem/tides-api/hours/). Omit it for automatic selection.
+
+<b>Reading the samples</b>
+
+Each sample’s `measurement` includes the source coordinates and distance from the requested point. The source can change between samples. `heightM` is the water level in meters relative to the product’s `verticalDatum`. Check the datum before comparing products. It can be null. `trend` is 0 for unknown, 1 for falling, 2 for rising and 3 for steady. `uncertaintyM` is null when unavailable.
+
+An empty `products` array means no product matched. A null `measurement` marks a gap in an otherwise available series. A sample’s `cycle` overrides the product’s forecast cycle when present.
+
+Requests exceeding 512 samples per product, 128 products or 16,384 samples in total return HTTP 400. Narrow the time range or select a model and retry.
 
 {{% /apiEndpointCard %}}

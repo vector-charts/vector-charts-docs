@@ -1,51 +1,44 @@
 ---
-title: "Currents Tile"
-weight: 1
+title: "Raster Tile"
+weight: 5
 menu:
   main:
     parent: "currents_api"
     identifier: "currents_api_raster_tile"
-    weight: 1
+    weight: 5
     pre: "<div class=\"bp3-tag bp3-minimal bp3-intent-success\">GET</div>"
 ---
 
-{{% apiEndpointCard method="GET" path="/api/v2/tiles/s111-raster-v1/{z}/{x}/{y}.png" title="Currents Tile" request=`GET https://api.vectorcharts.com/api/v2/tiles/s111-raster-v1/8/40/98.png?portrayal=uv12&hour=2026-06-01T12:00:00Z
+{{% apiEndpointCard method="GET" path="/api/v2/tiles/s111-raster-v1/{z}/{x}/{y}.png" title="Raster Tile" request=`GET https://api.vectorcharts.com/api/v2/tiles/s111-raster-v1/8/40/98.png?portrayal=uv12&hour=2026-06-01T12:00:00Z
 Authorization: Bearer <token>` response=`Status Code: 200 OK
 Content-Type: image/png
 
 ... binary PNG image ...` %}}
 
-Returns an S-111 surface current raster PNG tile for a single UTC hour.
+Returns a 256 × 256 PNG for S-111 surface currents. Use Web Mercator XYZ coordinates at zoom levels 0 through 16. Read the original 8-bit RGBA channels. Skip pixels with zero alpha, which indicate missing coverage.
 
 <b>Authentication</b>
 
-This endpoint accepts a Bearer token in the `Authorization` header or a `token` query parameter. See [Authentication](/api-reference/api-authentication/) for details.
-
-<b>Path Parameters</b>
-
-- **z** <span style="color:red;">(Required)</span>: Zoom level of the tile.
-- **x** <span style="color:red;">(Required)</span>: X coordinate of the tile.
-- **y** <span style="color:red;">(Required)</span>: Y coordinate of the tile.
+Use a Bearer token in the `Authorization` header or pass the `token` query parameter. See [Authentication](/api-reference/api-authentication/).
 
 <b>Query Parameters</b>
 
-- **hour** <span style="color:red;">(Required)</span>: UTC hour bucket in `YYYY-MM-DDTHH:00:00Z` format.
-- **portrayal**: Pixel encoding mode:
-  - `uv12`: Raw 12-bit signed east/north velocity in knots.
-  - `field`: Color-mapped speed field.
-  - `rgba`: Preview image.
-  - `resolution`: Local grid spacing in meters (`256 * R + G`, saturating at `65535`).
-- **model**: Optional forecast model name (from the Available Hours endpoint).
+- **hour** is required. Use a UTC hour from [Available Hours](/currents-api/hours/) in `YYYY-MM-DDTHH:00:00Z` format. A current tile can use the nearest hour within three hours of the requested time. The earlier hour wins a tie.
+- **model** limits results to one name from [Available Hours](/currents-api/hours/). Omit it for automatic selection.
+- **renderSoloDatasetId** restricts the tile to one dataset accessible to your token.
+- **portrayal** selects the pixel encoding. Omit it for 8-bit east and north velocity in the red and green channels. Decode each channel as `(channel / 255 * 2 - 1) * 13` knots. Use `field` for a speed map or `rgba` for a preview.
 
-<b>Decoding (`portrayal=uv12`)</b><br/><br/>
+<b>Decoding `portrayal=uv12`</b>
 
-`R` and `G` store the high 8 bits of east (`u`) and north (`v`) velocity, and `B` stores their residual 4-bit nibbles (high nibble = east, low nibble = north). Alpha `0` indicates no coverage.
+Each component has 12 bits of precision and a range of −13 to 13 knots. Red and green hold the high bits. Blue holds the low four bits of each component.
 
 <pre class="light">
-const uCode = (R &lt;&lt; 4) | (B &gt;&gt; 4);
-const vCode = (G &lt;&lt; 4) | (B &amp; 0x0f);
-const uKnots = ((uCode - 2048) * 13) / 2047;
-const vKnots = ((vCode - 2048) * 13) / 2047;
+const eastKn = (((R &lt;&lt; 4) | (B &gt;&gt; 4)) - 2048) * 13 / 2047;
+const northKn = (((G &lt;&lt; 4) | (B &amp; 15)) - 2048) * 13 / 2047;
 </pre>
+
+<b>Grid spacing</b>
+
+Use `portrayal=resolution` to get the local grid spacing in meters. Compute `256 * R + G`. Zero means the spacing is unknown. Values above 65,535 meters are capped at 65,535.
 
 {{% /apiEndpointCard %}}
